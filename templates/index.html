@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaseMyTrip AI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="column-card">
+        <h2 class="column-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503-8.998l-.007-.006a2.002 2.002 0 100.014 0l-.007.006zM12 15.75a3 3 0 100-6 3 3 0 000 6z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            Trip Map
+        </h2>
+        <p class="column-subtitle">Your itinerary locations will appear here.</p>
+        
+        <div id="map-search-container"></div>
+        
+        <div id="mapid"></div>
+    </div>
+    
+    <div class="column-card">
+        <div class="chat-header">
+            <img src="https://images.emtcontent.com/brandlogo/emtlogo_new8.svg" class="w-40 mx-auto mb-2">
+            <h1 class="column-title justify-center">Your Trip, Your Way ✈️</h1>
+            <p class="column-subtitle">Tell me what you're looking for, and I'll create the perfect trip.</p>
+        </div>
+        <div id="chat-container"></div>
+        <div id="quick-buttons-container"></div>
+        <form id="chat-form">
+            <input id="chat-input" type="text" placeholder="Plan a trip to Goa..." autocomplete="off" />
+            <button type="submit" id="send-button" aria-label="Send message">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
+            </button>
+        </form>
+    </div>
+
+    <div class="column-card">
+        <div class="user-card">
+            <div class="user-profile-header">
+                <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User Avatar" class="user-avatar">
+                <div class="user-info">
+                    <h3 class="user-name">Priya Sharma</h3>
+                    <div class="persona-badge">
+                        <span>🏛️</span>
+                        <span>Culture Vulture Chris</span>
+                    </div>
+                </div>
+                <button id="user-card-toggle" aria-label="Toggle profile details" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                </button>
+            </div>
+            <div class="user-profile-details collapsed">
+                <p class="persona-description">Immersive and historical. Passionate about museums, historical sites, and local cooking classes. Values educational experiences.</p>
+                <p class="user-email">priya.sharma@example.com</p>
+                <button id="logout-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                    Log Out
+                </button>
+            </div>
+        </div>
+
+        <div class="cost-header">
+            <h2 class="column-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                Trip Cost
+            </h2>
+            <div class="tooltip-container">
+                <button class="collab-btn" aria-label="Collaborate on this trip">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </button>
+                <span class="tooltip-text">Future build: Invite friends to plan together!</span>
+            </div>
+        </div>
+        <div class="cost-card">
+            <p class="cost-label">Current estimated total:</p>
+            <p id="total-cost" class="total-cost-value">₹0</p>
+        </div>
+
+        <div class="cost-breakdown-card">
+            <h3 class="breakdown-title">Items Included:</h3>
+            <div id="cost-breakdown-list" class="cost-breakdown-list">
+                <p class="placeholder-text">Add your first item to see the breakdown.</p>
+            </div>
+        </div>
+        
+        <div class="payment-card">
+            <button id="checkout-btn" class="checkout-btn" disabled>
+                Confirm & Pay
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M2.25 8.25a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3v-6Zm1.5 0v6a1.5 1.5 0 0 0 1.5 1.5h15a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5ZM12 11.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+    
+        <div class="column-card" id="weather-forecast-container">
+            <h2 class="column-title">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
+                </svg>
+                Weather Forecast
+            </h2>
+            <div id="weather-container">
+                <div class="weather-card">
+                    <div class="weather-main">
+                        <div class="weather-temp">30°C</div>
+                    </div>
+                    <div class="weather-details">
+                        <p><strong>Condition:</strong> Sunny</p>
+                        <p><strong>Feels like:</strong> 32°C</p>
+                        <p><strong>Humidity:</strong> 70%</p>
+                        <p><strong>Wind Speed:</strong> 8 m/s</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
