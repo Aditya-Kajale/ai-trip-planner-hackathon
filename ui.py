@@ -7,7 +7,7 @@ import json
 app = Flask(__name__)
 
 # Backend API URL from the Streamlit app
-BACKEND_URL = "https://trip-planner-mcp-server-96251359436.asia-south1.run.app/chat" 
+BACKEND_URL = "http://127.0.0.1:8080/chat" 
 
 # Simple dictionary to map locations to coordinates for the map.
 LOCATION_COORDINATES = {

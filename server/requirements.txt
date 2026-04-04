@@ -1,4 +1,3 @@
 Flask
-google-cloud-aiplatform
-vertexai
 requests
+gunicorn

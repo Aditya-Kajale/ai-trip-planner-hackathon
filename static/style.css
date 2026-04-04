@@ -1,16 +1,17 @@
 /* --- Custom UI Styles for Trip Planner --- */
 :root {
-    --primary-dark-blue: #102542;
-    --accent-orange: #F87060;
-    --light-grey-blue: #CDD7D6;
-    --warm-taupe: #B3A394;
-    --container-bg: #FFFFFF;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --primary-dark-blue: #38240D;  /* Very Dark Brown */
+    --accent-orange: #c05800;      /* Medium Brown/Orange */
+    --light-bg: #fdfbd4;           /* Light Cream */
+    --light-border: rgba(113, 54, 0, 0.2);  /* 20% opacity Dark Brown */
+    --warm-taupe: #713600;         /* Dark Brown */
+    --container-bg: #ffffff;       /* Pure White for crispness */
+    --shadow: 0 4px 6px -1px rgba(56, 36, 13, 0.08), 0 8px 12px -4px rgba(56, 36, 13, 0.05);
 }
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: var(--light-grey-blue);
+    background-color: var(--light-bg);
     color: var(--primary-dark-blue);
     line-height: 1.6;
     margin: 0;
@@ -30,7 +31,7 @@ body {
 
 .quick-prompt-btn {
     padding: 8px 16px;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 20px;
     background-color: var(--container-bg);
     color: var(--primary-dark-blue);
@@ -41,7 +42,7 @@ body {
 }
 
 .quick-prompt-btn:hover {
-    background-color: var(--light-grey-blue);
+    background-color: var(--light-bg);
 }
 
 .quick-prompt-btn:active {
@@ -55,7 +56,7 @@ body {
 }
 
 .leaflet-control-geocoder.leaflet-bar {
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 8px;
     box-shadow: none;
 }
@@ -134,7 +135,7 @@ body {
 
 #mapid {
     border-radius: 12px;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     flex-grow: 1;
 }
 
@@ -142,7 +143,7 @@ body {
     width: 100%;
     padding: 0.75rem 1rem;
     border-radius: 8px;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     margin-bottom: 1rem;
     font-size: 0.95rem;
     transition: all 0.2s ease-in-out;
@@ -195,12 +196,12 @@ body {
     display: flex;
     gap: 0.5rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--light-grey-blue);
+    border-top: 1px solid var(--light-border);
 }
 
 #chat-input {
     flex-grow: 1;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 9999px;
     padding: 0.75rem 1.25rem;
     font-size: 0.95rem;
@@ -253,7 +254,7 @@ body {
 
 .ai-bubble {
     background-color: var(--container-bg);
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     color: var(--primary-dark-blue);
     align-self: flex-start;
     border-bottom-left-radius: 0.25rem;
@@ -266,7 +267,7 @@ body {
 
 .structured-card {
     margin-top: 0.75rem;
-    border-top: 1px solid var(--light-grey-blue);
+    border-top: 1px solid var(--light-border);
     padding-top: 0.75rem;
     display: flex;
     gap: 1rem;
@@ -302,8 +303,8 @@ body {
 
 /* --- Right Column: User Profile (MODIFIED) --- */
 .user-card {
-    background-color: var(--light-grey-blue);
-    border: 1px solid var(--light-grey-blue);
+    background-color: var(--light-bg);
+    border: 1px solid var(--light-border);
     border-radius: 12px;
     padding: 1.25rem;
     margin-bottom: 1.5rem;
@@ -416,7 +417,7 @@ body {
     font-weight: 600;
     color: var(--primary-dark-blue);
     background-color: transparent;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease-in-out;
@@ -446,7 +447,7 @@ body {
 
 .cost-card {
     background-color: var(--container-bg);
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 12px;
     padding: 0.75rem 1rem;
     margin-top: 1rem;
@@ -477,7 +478,7 @@ body {
 
 .collab-btn {
     border: none;
-    background: var(--light-grey-blue);
+    background: var(--light-border);
     color: var(--primary-dark-blue);
     width: 2.5rem;
     height: 2.5rem;
@@ -556,7 +557,7 @@ body {
     box-shadow: var(--shadow);
     margin-top: 1.5rem;
     text-align: center;
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -569,7 +570,7 @@ body {
     padding: 0.75rem 1.5rem;
     font-size: 1.1rem;
     font-weight: 600;
-    background-color: var(--light-grey-blue);
+    background-color: var(--light-bg);
     color: var(--warm-taupe);
     border: none;
     border-radius: 9999px;
@@ -597,7 +598,7 @@ body {
 /* Cost Breakdown Card */
 .cost-breakdown-card {
     background-color: var(--container-bg);
-    border: 1px solid var(--light-grey-blue);
+    border: 1px solid var(--light-border);
     border-radius: 12px;
     padding: 1rem;
     margin-top: 1rem;
@@ -631,7 +632,7 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--light-grey-blue);
+    border-bottom: 1px solid var(--light-border);
 }
 
 .breakdown-item:last-child {
@@ -659,8 +660,8 @@ body {
 }
 
 .weather-card {
-    background-color: var(--light-grey-blue);
-    border: 1px solid var(--light-grey-blue);
+    background-color: var(--light-bg);
+    border: 1px solid var(--light-border);
     border-radius: 12px;
     padding: 1rem;
     margin-top: 1rem;
