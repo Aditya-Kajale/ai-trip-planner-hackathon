@@ -8,7 +8,7 @@ This application allows users to plan trips through natural conversation instead
 
 <p align="center">
   <a href="https://drive.google.com/file/d/1eo9XwYDR2t3YUUEEoY-XYEZ_Gf24cfBx/view" target="_blank">
-    <img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" alt="Watch Demo" width="600"/>
+    <img src="https://via.placeholder.com/800x450.png?text=Click+to+Watch+Demo" width="600"/>
   </a>
 </p>
 
