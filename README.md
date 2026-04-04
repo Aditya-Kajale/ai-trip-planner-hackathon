@@ -7,11 +7,8 @@ An AI-powered travel planner that delivers personalized and conversational trip 
 This application allows users to plan trips through natural conversation instead of filling static forms.
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1eo9XwYDR2t3YUUEEoY-XYEZ_Gf24cfBx/view" target="_blank" 
-     style="text-decoration:none;">
-    <span style="padding:10px 20px; background-color:#0d1117; color:#ffffff; border:1px solid #30363d; border-radius:6px;">
-      🎥 Watch Live Demo
-    </span>
+  <a href="https://drive.google.com/file/d/1eo9XwYDR2t3YUUEEoY-XYEZ_Gf24cfBx/view" target="_blank">
+    <img src="https://img.shields.io/badge/Live%20Demo-Click%20Here-0D1117?style=for-the-badge&logo=google-drive&logoColor=white"/>
   </a>
 </p>
 
