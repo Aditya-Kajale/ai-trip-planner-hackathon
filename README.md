@@ -1,4 +1,4 @@
-🤖 AI Trip Planner  
+🤖 AI Trip Planner
 
 An AI-powered travel planner that delivers personalized and conversational trip experiences using Generative AI and Google Cloud.
 
