@@ -8,7 +8,7 @@ This application allows users to plan trips through natural conversation instead
 
 <p align="center">
   <a href="https://drive.google.com/file/d/1eo9XwYDR2t3YUUEEoY-XYEZ_Gf24cfBx/view" target="_blank">
-    <img src="https://img.shields.io/badge/Live%20Demo-Click%20Here-0D1117?style=for-the-badge&logo=google-drive&logoColor=white"/>
+    <img src="https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg" alt="Watch Demo" width="600"/>
   </a>
 </p>
 
